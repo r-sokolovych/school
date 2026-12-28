@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вишиваємо алгоритмами</title>
+<meta name="claude:search" content="Інтерактивний урок інформатики для 5 класу про закономірності та алгоритми з повторенням. Учні продовжують ряди, складають орнамент командою «Повторити», малюють фігури, як у Scratch, і вибирають вид циклу. Оформлення нагадує вишивку хрестиком.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f9fb;--card:#fff;--ink:#17202b;--line:#c8d3df;--red:#c4162a;--black:#17202b;--ok:#13703c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141a22;--card:#1e2631;--ink:#eef2f7;--line:#3c4a5b;--red:#ff6474;--black:#eef2f7;--ok:#62d593}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141a22;--card:#1e2631;--ink:#eef2f7;--line:#3c4a5b;--red:#ff6474;--black:#eef2f7;--ok:#62d593}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Nunito,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}
+h1{font-weight:900;font-size:2rem;line-height:1.15;margin:8px 0}
+h2{font-weight:900;font-size:1.35rem;margin:0 0 8px}
+.band{height:18px;background:repeating-conic-gradient(var(--red) 0 25%,transparent 0 50%) 0 0/18px 18px}
+section{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:16px;margin:20px 0}
+button{font:700 1rem Nunito,system-ui,sans-serif;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:8px 14px;margin:4px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red)}
+button.ok{border-color:var(--ok);color:var(--ok)}button.no{border-style:dashed;border-color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0;min-height:28px}
+.c{width:26px;height:26px;border:1px solid var(--line);font:900 22px/24px system-ui;text-align:center}
+.R{color:var(--red)}.K{color:var(--black)}
+input{font:inherit;width:70px;padding:4px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:6px}
+.msg{font-weight:700;min-height:1.5em;margin:6px 0 0}
+svg{width:220px;max-width:100%;height:220px;border:1px solid var(--line);display:block}
+</style></head><body><main>
+<div class="band"></div>
+<h1>Вишиваємо алгоритмами</h1>
+<p>Мета уроку: знаходити закономірності та записувати повторювані дії командою «Повторити». Твої зірочки: <b id="score">0</b></p>
+
+<section><h2>1. Що далі?</h2><p>Закономірність — це правило, за яким елементи повторюються або змінюються. Продовж кожен ряд.</p><div id="q1"></div></section>
+
+<section><h2>2. Орнамент за командою</h2>
+<p>Знайди фрагмент, який повторюється. Склади його з хрестиків і вкажи кількість повторень.</p>
+<p><b id="lvl"></b> Зразок:</p><div class="row" id="target"></div>
+<p>Тіло циклу:</p><div>
+<button data-a="R">червоний хрестик</button><button data-a="K">чорний хрестик</button><button data-a="_">пропуск</button><button id="del">стерти команду</button></div>
+<div class="row" id="body"></div>
+<label>Повторити <input id="n" type="number" min="1" max="12" value="1"> разів</label>
+<button id="run">Виконати</button>
+<div class="row" id="out"></div><p class="msg" id="m2" aria-live="polite"></p></section>
+
+<section><h2>3. Виконавець малює фігури</h2>
+<p>Як у Scratch: <b>повторити … [перемістити на 60 кроків, повернути на … градусів]</b>. Накресли по черзі квадрат, трикутник і шестикутник.</p>
+<p><b id="task"></b></p>
+<label>Повторити <input id="k" type="number" min="1" max="12" value="1"></label>
+<label>повернути на <input id="ang" type="number" min="0" max="360" value="45">°</label>
+<button id="draw">Намалювати</button>
+<svg viewBox="-110 -110 220 220" role="img" aria-label="Малюнок виконавця"><polyline id="pl" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+<p class="msg" id="m3" aria-live="polite"></p></section>
+
+<section><h2>4. Який цикл обрати?</h2><p>«Повторити … разів» — кількість відома. «Повторити до» — доки умова не стане істинною. «Завжди» — доки програму не зупинять.</p><div id="q4"></div></section>
+
+<section><h2>5. Знайди помилку</h2><div id="q5"></div></section>
+
+<section><h2>6. Порахуй</h2><div id="q6"></div></section>
+
+<section><h2>7. Садимо розсаду</h2><p>Натискай команди тіла циклу в правильному порядку. Цикл: <b>повторити до «розсада закінчилась»</b>.</p><div id="steps"></div><ol id="plan"></ol><p class="msg" id="m7" aria-live="polite"></p></section>
+
+<section><h2>8. Фізкультхвилинка-алгоритм</h2>
+<p>Встань і виконай: <b>повторити 4 рази [плеснути в долоні, присісти, повернутися праворуч на 90°]</b>. Куди ти тепер дивишся? Скільки всього присідань?</p>
+<button onclick="this.nextElementSibling.hidden=false">Показати відповідь</button><p hidden>Туди ж, куди на початку (4 × 90° = 360°). Присідань 4.</p></section>
+
+<section><h2>Підсумок і домашнє завдання</h2>
+<p>Закінчи речення: «Сьогодні я навчився / навчилася…», «Найважче було…».</p>
+<p>Удома придумай власний орнамент, намалюй 3 повторення та запиши алгоритм. За бажанням створи його в Scratch із командою «Штамп».</p>
+<p>Наприкінці зроби знімок екрана з кількістю зірочок (угорі сторінки) і надішли вчителю разом із закінченими реченнями.</p></section>
+<div class="band"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let score=0;const got=new Set;
+function star(k){if(!got.has(k)){got.add(k);$('score').textContent=++score}}
+function quiz(box,list,p){list.forEach(([q,opts,a],i)=>{const d=document.createElement('div'),t=document.createElement('p');t.textContent=q;d.append(t);
+opts.forEach((o,j)=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{b.className=j===a?'ok':'no';b.textContent=o+(j===a?' ✓':' ✗');if(j===a)star(p+i)};d.append(b)});$(box).append(d)})}
+quiz('q1',[['● ▲ ● ▲ ● …',['●','▲','■'],1],['2, 4, 6, 8, …',['9','10','12'],1],['60, 55, 45, 30, …',['25','20','10'],2],['■ ■ ○ ■ ■ ○ ■ …',['■','○','▲'],0]],'a');
+quiz('q4',[['Намалювати квадрат',['Повторити 4','Повторити до','Завжди'],0],['Кіт іде, доки не торкнеться стіни',['Повторити 10','Повторити до','Завжди'],1],['Фонова музика грає, поки проєкт не зупинять',['Повторити 2','Повторити до','Завжди'],2],['Посадити розсаду, доки вона не закінчиться',['Повторити 5','Повторити до','Завжди'],1]],'d');
+quiz('q5',[['Потрібен квадрат, а записано: повторити 3 [перемістити на 60, повернути на 90°]. Що виправити?',['Кут на 60°','Кількість повторень на 4','Довжину кроку'],1],['Потрібно: червоний, чорний, червоний, чорний. Записано: повторити 2 [червоний, червоний]. Що виправити?',['Другу команду на «чорний»','Повторити 4 рази','Нічого'],0],['Повторити до «торкається стіни» [крок уперед]. Кіт уже торкається стіни. Скільки кроків він зробить?',['Жодного','Один','Безліч'],0]],'e');
+quiz('q6',[['Повторити 5 [штамп, перемістити на 40]. Скільки буде відбитків від штампа?',['5','10','40'],0],['За тим самим алгоритмом: на скільки кроків переміститься виконавець?',['45','200','400'],1],['Повторити 3 [плеснути, плеснути, тупнути]. Скільки буде оплесків?',['3','6','9'],1],['Команди «крок, поворот» записано 4 рази поспіль. Як записати коротше?',['Повторити 8 [крок, поворот]','Повторити 4 [крок, поворот]','Повторити 4 [крок]'],1]],'f');
+const S=['викопати лунку','поставити саджанець','полити водою','засипати коріння землею','зробити крок уперед'];let si=0;
+[2,4,0,3,1].forEach(i=>{const b=document.createElement('button');b.textContent=S[i];b.onclick=()=>{if(i!==si){$('m7').textContent='Подумай: що треба зробити перед цим?';return}const li=document.createElement('li');li.textContent=S[i];$('plan').append(li);b.disabled=true;b.className='ok';si++;$('m7').textContent=si===S.length?'Алгоритм складено!':'';if(si===S.length)star('g')};$('steps').append(b)});
+function cells(el,s){el.replaceChildren(...[...s].map(ch=>{const c=document.createElement('span');c.className='c '+ch;c.textContent=ch==='_'?'':'✕';c.title={R:'червоний',K:'чорний',_:'пропуск'}[ch];if(ch==='K')c.textContent='✖';return c}))}
+const L=['RKRKRKRKRKRK','RR_RR_RR_RR_','RK_KRK_KRK_KRK_K'];let l=0,body='';
+function level(){body='';$('lvl').textContent='Рівень '+(l+1)+' з 3.';cells($('target'),L[l]);cells($('body'),'');cells($('out'),'')}
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(body.length<8){body+=b.dataset.a;cells($('body'),body)}});
+$('del').onclick=()=>{body=body.slice(0,-1);cells($('body'),body)};
+$('run').onclick=()=>{const n=Math.min(12,Math.max(0,Math.floor(+$('n').value))),res=body.repeat(n);cells($('out'),res);
+if(res!==L[l]){$('m2').textContent='Поки не збігається. Порівняй зі зразком по клітинках.';return}
+star('b'+l);if(l<2){l++;level();$('m2').textContent='Правильно! Ось наступний рівень.'}else $('m2').textContent='Усі три орнаменти вишито!'};
+level();
+const T=[['квадрат',4,90],['трикутник',3,120],['шестикутник',6,60]];let t=0;
+function task(){$('task').textContent='Завдання: '+T[t][0]+'.'}
+$('draw').onclick=()=>{const k=Math.min(12,Math.max(0,Math.floor(+$('k').value))),a=+$('ang').value;let x=0,y=0,h=0,p=[[0,0]];
+for(let i=0;i<k;i++){x+=60*Math.cos(h);y+=60*Math.sin(h);h+=a*Math.PI/180;p.push([x,y])}
+const mid=j=>(Math.min(...p.map(q=>q[j]))+Math.max(...p.map(q=>q[j])))/2,mx=mid(0),my=mid(1),s=Math.min(1,100/Math.max(1,...p.map(q=>Math.max(Math.abs(q[0]-mx),Math.abs(q[1]-my)))));
+$('pl').setAttribute('points',p.map(q=>(q[0]-mx)*s+','+(q[1]-my)*s).join(' '));
+const[name,n,g]=T[t];
+if(k===n&&a===g){star('c'+t);if(t<2){t++;task();$('m3').textContent='Вийшов '+name+'! Переходь далі.'}else $('m3').textContent='Усі фігури готові. Помітив / помітила? Повторення × кут = 360°.'}
+else $('m3').textContent='Це ще не те. Подумай: скільки сторін і на який кут треба повертати?'};
+task();
+</script></body></html>
